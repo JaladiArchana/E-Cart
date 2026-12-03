@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<div class="shopping-cart-page">
+
+    <h2>My Shopping Cart</h2>
+
+    <div class="cart-items">
+
+        {% for item in cartitems %}
+
+        <div class="cart-item">
+
+            <div class="cart-image">
+                {% if item.product.picture %}
+                    <img src="{{ item.product.picture.url }}"
+                         alt="{{ item.product.prdname }}">
+                {% endif %}
+            </div>
+
+            <div class="cart-details">
+
+                <h3>{{ item.product.prdname }}</h3>
+
+                <p class="product-price">
+                    ₹{{ item.product.price }}
+                </p>
+
+                <p>Quantity: {{ item.qty }}</p>
+
+            </div>
+
+            <!-- Quantity Controls -->
+            <div class="quantity-controls">
+
+                <form action="{% url 'updatecart' item.cartitemno %}" method="post">
+                    {% csrf_token %}
+
+                    <button type="submit" name="action" value="decrease">-</button>
+
+                    <input type="text" value="{{ item.qty }}" readonly>
+
+                    <button type="submit" name="action" value="increase">+</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+            <p class="empty-cart">Your cart is empty!</p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Checkout Button -->
+    {% if cartitems %}
+        <form action="{% url 'checkout' %}" method="post" class="checkout-form">
+            {% csrf_token %}
+            <input type="submit" value="Checkout" class="checkout-btn">
+        </form>
+    {% endif %}
+
+</div>
+
+{% endblock %}

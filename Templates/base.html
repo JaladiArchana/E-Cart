@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Cart</title>
+
+    {% load static %}
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+<body>
+
+    <!-- Common Header -->
+    <header>
+
+        <h1>E-Cart</h1>
+
+        {% if request.user.is_authenticated %}
+            <div class="user-info">
+
+                <span>
+                    Welcome, {{ request.user.username }}!
+                </span>
+
+                <a href="{% url 'logout' %}" class="logout-link">
+                    Logout
+                </a>
+
+            </div>
+        {% endif %}
+
+    </header>
+
+    <!-- Back Button (Hidden on Login and Register Pages) -->
+{% if request.resolver_match.url_name != 'home' and request.resolver_match.url_name != 'login' and request.resolver_match.url_name != 'register' %}
+
+        <a href="{% url 'home' %}" class="back-btn">
+            ← Back
+        </a>
+
+    {% endif %}
+
+    <!-- Cart Button (Hidden on View Cart Page) -->
+    {% if request.user.is_authenticated and request.resolver_match.url_name != 'viewcart' %}
+
+        <div class="cart-container">
+
+            <a href="{% url 'viewcart' %}" class="cart-link">
+                Cart
+            </a>
+
+        </div>
+
+    {% endif %}
+
+    <!-- Page Content -->
+    <main>
+
+        {% block main %}
+        {% endblock %}
+
+    </main>
+
+    <!-- Common JavaScript -->
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+</html>

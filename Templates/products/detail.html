@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/detail.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<div class="prdimage">
+    <img src="{{ product.picture.url }}">
+</div>
+
+<div class="prddesc">
+    <form action="{% url 'addcart' product.prdno %}" method="post">
+        {% csrf_token %}
+    <p>{{ product.prdname }}</p>
+    <p>{{ product.price }}</p>
+
+    <div class="quantity-controls">
+        <button type="button" id="dec">-</button>
+        <input type="number" id="qty" value="1" min="1" name="qty">
+        <button type="button" id="inc">+</button>
+    </div>
+
+    
+        <button class="add-cart-btn" type="submit">Add Cart</button>
+    
+</form>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/adjustquantity.js' %}"></script>
+{% endblock %}

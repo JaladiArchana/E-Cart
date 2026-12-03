@@ -1,0 +1,105 @@
+/* Login Container */
+
+.login-container {
+    width: 420px;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: #FFFFFF;
+    border: 1px solid #FDBA74;
+    border-radius: 12px;
+}
+
+/* Heading */
+
+.login-container h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    color: #F97316;
+    margin-bottom: 8px;
+}
+
+/* Subtitle */
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #6B7280;
+    margin-bottom: 30px;
+}
+
+/* Labels */
+
+.login-container label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 8px;
+}
+
+/* Input Fields */
+
+.login-container input[type="text"],
+.login-container input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 22px;
+    border: 1px solid #FDBA74;
+    border-radius: 7px;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+}
+
+.login-container input:focus {
+    border-color: #F97316;
+}
+
+.login-container input::placeholder {
+    color: #9CA3AF;
+}
+
+/* Login Button */
+
+.login-container input[type="submit"] {
+    width: 100%;
+    padding: 13px;
+    background-color: #F97316;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.login-container input[type="submit"]:hover {
+    background-color: #EA580C;
+}
+.login-container form a {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #F97316;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.login-container form a:hover {
+    color: #EA580C;
+    text-decoration: underline;
+}
+/* Responsive */
+
+@media (max-width: 500px) {
+    .login-container {
+        width: 100%;
+        padding: 25px;
+        margin: 20px auto;
+    }
+}

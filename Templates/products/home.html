@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<div class="products-container">
+
+    {% for prd in products %}
+
+        <div class="box">
+
+            <a href="{%url 'detail' prd.prdno%}"><img src="{{ prd.picture.url }}" alt="{{ prd.prdname }}"></a>
+
+            <p>{{ prd.prdname }}</p>
+
+            <p>₹{{ prd.price }}</p>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

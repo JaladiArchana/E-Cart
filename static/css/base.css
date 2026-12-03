@@ -1,0 +1,143 @@
+/* Common CSS */
+/* static should be configure in settings.py under STATIC_URL, STATICFLES=[BASE_DIR/'static/']*/
+/*to link CSS:
+in html:1.{% load static %}
+        2.<link rel='stylesheet' href="{%static 'css/home.css'%}"
+create template folder and configure in settings.py under template=[{'DIRS:[BASE_DIR/'Templates/'],}]'
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ 
+    
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #F7F8FA;
+    margin: 0;
+    padding: 0;
+} 
+
+/* Common Header */
+
+/* Common Header */
+
+header {
+    width: 100%;
+    background-color: #F97316;
+    color: #FFFFFF;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+header h1 {
+    font-size: 35px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* User information on right */
+
+.user-info {
+    position: absolute;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #FFFFFF;
+}
+
+.user-info span {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Logout button */
+
+.logout-link {
+    text-decoration: none;
+    color: #F97316;
+    background-color: #FFFFFF;
+    padding: 6px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Cart button below header */
+
+.cart-container {
+    width: 100%;
+    padding: 15px 30px 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.cart-link {
+    text-decoration: none;
+    color: #F97316;
+    background-color: #FFFFFF;
+    padding: 6px 20px;
+    border: 2px solid #F97316;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.cart-link:hover {
+    background-color: #FFF3E8;
+    color: #EA580C;
+}
+main > a {
+    display: inline-block;
+    text-decoration: none;
+    color: #FFFFFF;
+    background-color: #F97316;
+    padding: 8px 18px;
+    border: 1px solid #F97316;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s ease;
+    margin-top: 20px;
+}
+
+main > a:hover {
+    background-color: #EA580C;
+    border-color: #EA580C;
+}
+.back-btn {
+    position: fixed;
+    top: 100px;
+    left: 25px;
+    z-index: 1000;
+
+    display: inline-block;
+    text-decoration: none;
+    color: #F97316;
+    background-color: #FFFFFF;
+
+    padding: 7px 16px;
+    border: 2px solid #FDBA74;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #FFF3E8;
+    color: #EA580C;
+}
+main {
+    padding: 25px;
+}
